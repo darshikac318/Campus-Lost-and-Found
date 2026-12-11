@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-text">
+      <h1>Campus Lost &amp; Found</h1>
+      <p>Report what you lost or found, browse photos, search, and claim items.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="statTotal">0</span><small>Items</small></div>
+      <div class="stat"><span id="statLost">0</span><small>Lost</small></div>
+      <div class="stat"><span id="statFound">0</span><small>Found</small></div>
+      <div class="stat"><span id="statPending">0</span><small>Pending claims</small></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search by item name…">
+      <div class="id-lookup">
+        <input id="lookupId" type="number" placeholder="Item ID">
+        <button id="lookupBtn" class="btn ghost">Find</button>
+      </div>
+      <button id="addBtn" class="btn primary">+ Report item</button>
+    </section>
+
+    <section class="actions">
+      <div class="tabs">
+        <button class="tab active" data-filter="ALL">All</button>
+        <button class="tab" data-filter="LOST">Lost</button>
+        <button class="tab" data-filter="FOUND">Found</button>
+      </div>
+      <div class="action-btns">
+        <button id="sortBtn" class="btn ghost">Sort by date</button>
+        <button id="claimBtn" class="btn ghost">Claim an item</button>
+        <button id="processBtn" class="btn ghost">Process next claim</button>
+        <button id="undoBtn" class="btn ghost danger">Delete last added</button>
+      </div>
+    </section>
+
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No items found.</p>
+  </main>
+
+  <!-- Report item modal -->
+  <div id="addModal" class="modal" hidden>
+    <form id="addForm" class="modal-card">
+      <h2 id="addTitle">Report an item</h2>
+      <input type="hidden" name="linkedId" value="">
+
+      <div class="seg">
+        <label><input type="radio" name="type" value="LOST" checked> Lost</label>
+        <label><input type="radio" name="type" value="FOUND"> Found</label>
+      </div>
+      <input name="name" placeholder="Item name (e.g. Blue backpack)" required>
+      <input name="location" placeholder="Location (e.g. Library)" required>
+      <input name="date" type="date" required>
+      <input name="contact" placeholder="Your contact (phone or email)" required>
+      <textarea name="description" rows="2" placeholder="Description (colour, brand, marks)"></textarea>
+      <label class="photo-drop">
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <span>Click to add a photo</span>
+        <img id="photoPreview" alt="Preview">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Claim modal -->
+  <div id="claimModal" class="modal" hidden>
+    <form id="claimForm" class="modal-card small">
+      <h2>Claim an item</h2>
+      <input name="itemId" type="number" placeholder="Item ID" required>
+      <input name="who" placeholder="Your name" required>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Send request</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
